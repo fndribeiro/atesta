@@ -1,0 +1,7 @@
+{{define "conteudo"}}
+<h1>Entrar no Atesta</h1>
+<form method="post" action="/entrar/confirmar" class="formulario">
+  <input type="hidden" name="token" value="{{.Token}}">
+  <button type="submit" class="primario" autofocus>Entrar</button>
+</form>
+{{end}}

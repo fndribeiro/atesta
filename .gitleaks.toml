@@ -1,0 +1,8 @@
+# Usa as regras padrão do gitleaks; ignora artefatos gerados localmente.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Artefatos locais e fixture pública de captcha do TST (token expirado, sem valor secreto)"
+paths = ['''(^|/)\.terraform/''', '''(^|/)dist/''', '''(^|/)tmp/''', '''internal/conectores/tst/testdata/captcha\.json''']
+regexes = ['''MTc5NjkxMTU2MDIxMQ''']

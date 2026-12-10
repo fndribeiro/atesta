@@ -1,0 +1,10 @@
+{{define "conteudo"}}
+<h1>Entre com seu e-mail</h1>
+<p class="apoio">Sem senha: enviamos um link de acesso que vale por 15 minutos. Acesso por convite.</p>
+{{if .Erro}}<p class="alerta" role="alert">{{.Erro}}</p>{{end}}
+<form method="post" action="/entrar" class="formulario">
+  <label for="email">E-mail</label>
+  <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" value="{{.Email}}" autofocus>
+  <button type="submit" class="primario">Receber link de acesso</button>
+</form>
+{{end}}

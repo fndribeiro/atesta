@@ -1,0 +1,37 @@
+{{define "conteudo"}}
+<h1>Emitir certidões</h1>
+{{if .Erro}}<p class="alerta" role="alert">{{.Erro}}</p>{{end}}
+{{if not .Conectores}}
+  <p>Nenhum conector ativo. <a href="/guia">Veja o guia</a> para começar.</p>
+{{else}}
+<form method="post" action="/emitir" class="formulario" data-enviando="Emitindo…">
+  <label for="documento">CPF ou CNPJ do consultado</label>
+  <input id="documento" name="documento" required maxlength="18" autocomplete="off" autocapitalize="characters"
+         spellcheck="false" placeholder="000.000.000-00" value="{{.Documento}}" data-mascara-documento {{if not .Documento}}autofocus{{end}}>
+
+  {{range .Desafios}}
+  <fieldset class="desafio" data-desafio="{{.Codigo}}" data-expira="{{.ExpiraEm}}">
+    <legend>{{.Nome}}</legend>
+    <p class="apoio">Digite os caracteres da imagem. O portal exige essa verificação.</p>
+    <img class="captcha" src="{{.Imagem}}" alt="Imagem de verificação do portal" width="300" height="90">
+    <div class="acoes-captcha">
+      {{if .TemAudio}}<button type="button" class="secundario" data-ouvir>Ouvir</button>{{end}}
+      <button type="button" class="secundario" data-trocar>Trocar imagem</button>
+    </div>
+    {{if .TemAudio}}<audio controls hidden></audio>{{end}}
+    <input type="hidden" name="token-{{.Codigo}}" value="{{.Token}}">
+    <label for="resposta-{{.Codigo}}">Caracteres</label>
+    <input id="resposta-{{.Codigo}}" name="resposta-{{.Codigo}}" required maxlength="16" autocomplete="off"
+           autocapitalize="off" autocorrect="off" spellcheck="false" {{if $.Documento}}autofocus{{end}}>
+  </fieldset>
+  {{end}}
+
+  {{if .Limitado}}<p class="aviso">Muitas consultas na última hora. Aguarde alguns minutos para emitir de novo.</p>{{end}}
+  {{range .Indisponiveis}}<p class="aviso">{{.}} não respondeu agora e vai constar como falha no e-mail.</p>{{end}}
+
+  <button type="submit" class="primario">Emitir certidões</button>
+  <p class="apoio">Portais: {{range $i, $c := .Conectores}}{{if $i}}, {{end}}{{$c.Nome}}{{end}}. <a href="/conectores">Alterar</a></p>
+  <p class="apoio">As certidões chegam em <strong>{{.Advogado.Email}}</strong>.</p>
+</form>
+{{end}}
+{{end}}

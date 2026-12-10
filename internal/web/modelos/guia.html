@@ -1,0 +1,38 @@
+{{define "conteudo"}}
+<h1>{{if .PrimeiroAcesso}}Bem-vindo ao Atesta{{else}}Guia do Atesta{{end}}</h1>
+<p class="apoio">Você informa o CPF ou CNPJ uma vez e recebe por e-mail as certidões de todos os portais escolhidos.
+Cada portal é um <strong>conector</strong>. Comece pelo primeiro em quatro passos:</p>
+
+<ol class="passos">
+  <li>
+    <strong>Ative o conector</strong>
+    <span>Escolha abaixo o portal. Hoje está disponível a CNDT do TST, que vale 180 dias e só lista condenações trabalhistas definitivas.</span>
+  </li>
+  <li>
+    <strong>Informe o consultado</strong>
+    <span>Na tela <em>Emitir</em>, digite o CPF ou o CNPJ (o CNPJ com letras também vale). Mais nada é pedido pelo TST.</span>
+  </li>
+  <li>
+    <strong>Digite os caracteres da imagem</strong>
+    <span>O TST exige essa verificação, e ela vale só 60 segundos. Se expirar, a imagem troca sozinha; use <em>Ouvir</em> para a versão em áudio ou <em>Trocar imagem</em> se não conseguir ler.</span>
+  </li>
+  <li>
+    <strong>Receba no e-mail</strong>
+    <span>As certidões chegam em <strong>{{.Advogado.Email}}</strong>, todas em um único e-mail. Pode fechar a tela; o status fica em <em>Pedidos</em>.</span>
+  </li>
+</ol>
+
+<form method="post" action="/conectores" class="formulario">
+  <input type="hidden" name="origem" value="guia">
+  <p><strong>Passo 1: escolha os portais</strong></p>
+  {{if .Erro}}<p class="alerta" role="alert">{{.Erro}}</p>{{end}}
+  {{range .Conectores}}
+  <label class="opcao">
+    <input type="checkbox" name="conector" value="{{.Codigo}}" {{if .Ativo}}checked{{end}}>
+    <span>{{.Nome}}{{if .Captcha}} <small class="selo">pede captcha</small>{{end}}</span>
+  </label>
+  {{end}}
+  <button type="submit" class="primario">Ativar e emitir a primeira certidão</button>
+  <p class="apoio">Você pode mudar os portais quando quiser em <a href="/conectores">Conectores</a>.</p>
+</form>
+{{end}}

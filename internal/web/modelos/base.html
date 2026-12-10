@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16233b">
+{{if .Atualizar}}<meta http-equiv="refresh" content="5">{{end}}
+<title>{{.Titulo}} · Atesta</title>
+<link rel="stylesheet" href="/estaticos/app.css">
+<link rel="icon" href="/estaticos/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/estaticos/manifest.webmanifest">
+<script src="/estaticos/app.js" defer></script>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="/"><img src="/estaticos/logo.svg" alt="" width="28" height="28"><span>Atesta</span></a>
+  {{if .Advogado}}
+  <nav class="menu">
+    <a href="/emitir">Emitir</a>
+    <a href="/pedidos">Pedidos</a>
+    <a href="/conectores">Conectores</a>
+    <a href="/guia">Guia</a>
+    <form method="post" action="/sair"><button class="link" type="submit">Sair</button></form>
+  </nav>
+  {{end}}
+</header>
+<main class="conteudo">
+{{template "conteudo" .}}
+</main>
+<footer class="rodape">Atesta · certidões sem fila</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Build e execução local
+/dist/
+/tmp/
+*.eml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+prod.tfvars
+
+# Segredos e ambiente local
+.env
+.env.*
+.claude/settings.local.json
+
+# Sistema
+.DS_Store

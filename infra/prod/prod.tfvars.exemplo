@@ -1,0 +1,3 @@
+# Copie para prod.tfvars (ignorado no git) e ajuste.
+email_remetente = "voce@exemplo.com.br"
+email_alertas   = "voce@exemplo.com.br"

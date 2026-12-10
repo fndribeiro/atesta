@@ -1,0 +1,14 @@
+{{define "conteudo"}}
+<h1>Conectores</h1>
+<p class="apoio">Escolha em quais portais emitir. Novos portais aparecem aqui conforme forem liberados.</p>
+{{if .Salvo}}<p class="sucesso" role="status">Preferências salvas.</p>{{end}}
+<form method="post" action="/conectores" class="formulario">
+  {{range .Conectores}}
+  <label class="opcao">
+    <input type="checkbox" name="conector" value="{{.Codigo}}" {{if .Ativo}}checked{{end}}>
+    <span>{{.Nome}}{{if .Captcha}} <small class="selo">pede captcha</small>{{end}}</span>
+  </label>
+  {{end}}
+  <button type="submit" class="primario">Salvar</button>
+</form>
+{{end}}

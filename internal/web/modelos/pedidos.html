@@ -1,0 +1,12 @@
+{{define "conteudo"}}
+<h1>Pedidos recentes</h1>
+{{if not .Pedidos}}<p>Nenhum pedido ainda. <a href="/emitir">Emitir certidões</a></p>{{end}}
+<ul class="lista">
+  {{range .Pedidos}}
+  <li><a href="/pedidos/{{.ID}}">
+    <span>{{.Consultado.Documento.Mascarado}}</span>
+    <small>{{dataHora .CriadoEm}} · {{if .EnviadoEm}}enviado{{else}}em andamento{{end}}</small>
+  </a></li>
+  {{end}}
+</ul>
+{{end}}

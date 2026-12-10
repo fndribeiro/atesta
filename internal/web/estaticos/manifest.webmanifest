@@ -1,0 +1,11 @@
+{
+  "name": "Atesta",
+  "short_name": "Atesta",
+  "description": "Certidões para advogados, sem fila.",
+  "start_url": "/emitir",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#16233b",
+  "lang": "pt-BR",
+  "icons": [{ "src": "/estaticos/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

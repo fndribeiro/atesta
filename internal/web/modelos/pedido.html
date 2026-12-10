@@ -1,0 +1,21 @@
+{{define "conteudo"}}
+{{with .Pedido}}
+<h1>{{if .EnviadoEm}}Certidões enviadas{{else}}Emitindo certidões…{{end}}</h1>
+<p>{{.Consultado.Documento.Tipo}} {{.Consultado.Documento.Mascarado}} · {{dataHora .CriadoEm}}</p>
+<ul class="lista">
+  {{range .Emissoes}}
+  <li class="situacao-{{.Situacao}}">
+    <span>{{nomeConector $.Catalogo .Conector}}</span>
+    <strong>{{situacao .Situacao}}</strong>
+    {{if .Motivo}}<small>{{.Motivo}}</small>{{end}}
+  </li>
+  {{end}}
+</ul>
+{{if .EnviadoEm}}
+<p class="sucesso">Enviamos tudo para <strong>{{$.Advogado.Email}}</strong> em {{dataHora .EnviadoEm}}.</p>
+{{else}}
+<p class="apoio">Pode fechar esta tela: o e-mail chega para <strong>{{$.Advogado.Email}}</strong> assim que os portais responderem.</p>
+{{end}}
+<a class="primario botao" href="/emitir">Nova emissão</a>
+{{end}}
+{{end}}

@@ -1,0 +1,53 @@
+# Deploy em produção. Roda depois do CI verde na main e espera aprovação
+# manual no environment "prod" (Settings → Environments). Credenciais via
+# OIDC: nenhuma chave da AWS fica guardada no GitHub.
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  prod:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: prod
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: hashicorp/setup-terraform@v3
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_DEPLOY }}
+          aws-region: sa-east-1
+      - name: Build
+        run: make build
+      - name: Plan
+        working-directory: infra/prod
+        env:
+          TF_VAR_email_remetente: ${{ vars.EMAIL_REMETENTE }}
+          TF_VAR_email_alertas: ${{ vars.EMAIL_ALERTAS }}
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          terraform plan -input=false -out=plano.tfplan
+      - name: Apply
+        working-directory: infra/prod
+        run: terraform apply -input=false plano.tfplan

@@ -1,0 +1,64 @@
+# Verificações de cada push e pull request (grátis em repositório público).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Formatação
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Testes
+        run: go test -race -count=1 ./...
+      - name: Testes de integração (DynamoDB Local)
+        run: make testar-integracao
+      - name: Vulnerabilidades em dependências (govulncheck)
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Análise estática de segurança (gosec)
+        run: go run github.com/securego/gosec/v2/cmd/gosec@latest -quiet -exclude-dir=internal/aplicacao/testes ./...
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: hashicorp/setup-terraform@v3
+      - name: Build (o Terraform lê os zips)
+        run: make build
+      - name: Formatação e validação
+        run: |
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra/bootstrap init -backend=false -input=false && terraform -chdir=infra/bootstrap validate
+          terraform -chdir=infra/prod init -backend=false -input=false && terraform -chdir=infra/prod validate
+      - name: Configuração insegura na IaC (trivy)
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: config
+          scan-ref: infra
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+  segredos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
