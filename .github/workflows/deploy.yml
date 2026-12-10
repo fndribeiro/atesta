@@ -43,6 +43,7 @@ jobs:
       - name: Plan
         working-directory: infra/prod
         env:
+          TF_VAR_conta_aws: ${{ vars.AWS_CONTA }}
           TF_VAR_email_remetente: ${{ vars.EMAIL_REMETENTE }}
           TF_VAR_email_alertas: ${{ vars.EMAIL_ALERTAS }}
         run: |

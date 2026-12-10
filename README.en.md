@@ -87,10 +87,11 @@ Configuration is environment-only (`ATESTA_*` variables); see the table in the
 
 ## Deployment
 
-1. **Once**, with admin credentials: `terraform -chdir=infra/bootstrap init && terraform -chdir=infra/bootstrap apply`
-   (creates the state bucket and the GitHub OIDC role).
+1. **Once**, with the Atesta account profile: `AWS_PROFILE=atesta terraform -chdir=infra/bootstrap init && AWS_PROFILE=atesta terraform -chdir=infra/bootstrap apply -var conta_aws=<account id>`
+   (creates the state bucket and the GitHub OIDC role). The `conta_aws` variable is a guard: Terraform
+   refuses to run if the credentials belong to another account.
 2. In GitHub, create the `prod` environment with required reviewers and the variables
-   `AWS_ROLE_DEPLOY`, `TF_STATE_BUCKET`, `EMAIL_REMETENTE` and `EMAIL_ALERTAS`.
+   `AWS_CONTA`, `AWS_ROLE_DEPLOY`, `TF_STATE_BUCKET`, `EMAIL_REMETENTE` and `EMAIL_ALERTAS`.
 3. Every merge to `main` with green CI runs the `deploy` workflow: `terraform plan`, then `apply`
    after approval.
 4. Confirm the SES sender verification email and the SNS alert subscription.

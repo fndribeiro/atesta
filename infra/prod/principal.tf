@@ -18,8 +18,18 @@ terraform {
 }
 
 provider "aws" {
-  region = var.regiao
+  region              = var.regiao
+  allowed_account_ids = [var.conta_aws]
   default_tags { tags = { projeto = "atesta", ambiente = "prod", gerenciado_por = "terraform" } }
+}
+
+variable "conta_aws" {
+  description = "ID da conta AWS do Atesta (12 dígitos). Trava: o Terraform recusa rodar com credenciais de qualquer outra conta."
+  type        = string
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.conta_aws))
+    error_message = "conta_aws deve ter 12 dígitos."
+  }
 }
 
 variable "regiao" {

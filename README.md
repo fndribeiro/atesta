@@ -110,9 +110,10 @@ make verificar          # tudo que roda antes de cada push
 
 ## Deploy
 
-1. **Uma vez**, com credenciais de administrador: `terraform -chdir=infra/bootstrap init && terraform -chdir=infra/bootstrap apply`
-   (cria o bucket do state e a role OIDC do GitHub).
-2. No GitHub, crie o environment `prod` com aprovação obrigatória e as variáveis `AWS_ROLE_DEPLOY`,
+1. **Uma vez**, com o profile da conta do Atesta: `AWS_PROFILE=atesta terraform -chdir=infra/bootstrap init && AWS_PROFILE=atesta terraform -chdir=infra/bootstrap apply -var conta_aws=<id da conta>`
+   (cria o bucket do state e a role OIDC do GitHub). A variável `conta_aws` é uma trava: o Terraform
+   recusa rodar se as credenciais forem de outra conta.
+2. No GitHub, crie o environment `prod` com aprovação obrigatória e as variáveis `AWS_CONTA`, `AWS_ROLE_DEPLOY`,
    `TF_STATE_BUCKET`, `EMAIL_REMETENTE` e `EMAIL_ALERTAS`.
 3. A cada merge na `main` com CI verde, o workflow `deploy` faz `terraform plan` e, depois da
    aprovação, `apply`.
