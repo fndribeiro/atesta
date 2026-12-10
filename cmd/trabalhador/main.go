@@ -12,8 +12,8 @@ import (
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
 
-	awsinfra "github.com/fndribeiro/atesta/internal/infra/aws"
-	"github.com/fndribeiro/atesta/internal/montagem"
+	awsinfra "github.com/gatolegal/atesta/internal/infra/aws"
+	"github.com/gatolegal/atesta/internal/montagem"
 )
 
 func main() {

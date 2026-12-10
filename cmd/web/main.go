@@ -15,8 +15,8 @@ import (
 
 	"github.com/aws/aws-lambda-go/lambda"
 
-	"github.com/fndribeiro/atesta/internal/infra/lambdaweb"
-	"github.com/fndribeiro/atesta/internal/montagem"
+	"github.com/gatolegal/atesta/internal/infra/lambdaweb"
+	"github.com/gatolegal/atesta/internal/montagem"
 )
 
 func main() {

@@ -33,7 +33,7 @@ variable "regiao" {
 variable "repositorio" {
   description = "Repositório GitHub autorizado a fazer deploy (dono/nome)."
   type        = string
-  default     = "fndribeiro/atesta"
+  default     = "gatolegal/atesta"
 }
 
 data "aws_caller_identity" "atual" {}

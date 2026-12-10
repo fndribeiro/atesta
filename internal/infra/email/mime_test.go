@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/infra/email"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/infra/email"
 )
 
 const remetente = "Atesta <nao-responda@atesta.app>"

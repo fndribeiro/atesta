@@ -17,8 +17,8 @@ import (
 	sestypes "github.com/aws/aws-sdk-go-v2/service/sesv2/types"
 	"github.com/aws/aws-sdk-go-v2/service/sqs"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/infra/email"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/infra/email"
 )
 
 // S3 guarda as certidões até o envio. O bucket tem criptografia, bloqueio de

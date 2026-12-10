@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
 )
 
 var (

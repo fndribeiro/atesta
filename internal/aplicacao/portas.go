@@ -8,10 +8,10 @@ import (
 	"errors"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
-	"github.com/fndribeiro/atesta/internal/dominio/certidao"
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
-	"github.com/fndribeiro/atesta/internal/dominio/pedido"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/certidao"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/dominio/pedido"
 )
 
 // Erros que os conectores devolvem. A classificação decide se há nova

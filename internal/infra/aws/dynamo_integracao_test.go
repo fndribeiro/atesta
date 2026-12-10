@@ -18,11 +18,11 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
-	"github.com/fndribeiro/atesta/internal/dominio/pedido"
-	awsinfra "github.com/fndribeiro/atesta/internal/infra/aws"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/dominio/pedido"
+	awsinfra "github.com/gatolegal/atesta/internal/infra/aws"
 )
 
 func novoDynamo(t *testing.T) *awsinfra.Dynamo {

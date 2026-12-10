@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/aplicacao"
 )
 
 var ErrCabecalhoInvalido = errors.New("cabeçalho de e-mail inválido")

@@ -15,11 +15,11 @@ import (
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/perfil"
-	"github.com/fndribeiro/atesta/internal/configuracao"
-	awsinfra "github.com/fndribeiro/atesta/internal/infra/aws"
-	"github.com/fndribeiro/atesta/internal/montagem"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/aplicacao/perfil"
+	"github.com/gatolegal/atesta/internal/configuracao"
+	awsinfra "github.com/gatolegal/atesta/internal/infra/aws"
+	"github.com/gatolegal/atesta/internal/montagem"
 )
 
 func main() {

@@ -17,16 +17,16 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sesv2"
 	"github.com/aws/aws-sdk-go-v2/service/sqs"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/autenticacao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/emissao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/perfil"
-	"github.com/fndribeiro/atesta/internal/conectores/tst"
-	"github.com/fndribeiro/atesta/internal/configuracao"
-	awsinfra "github.com/fndribeiro/atesta/internal/infra/aws"
-	"github.com/fndribeiro/atesta/internal/infra/email"
-	"github.com/fndribeiro/atesta/internal/infra/memoria"
-	"github.com/fndribeiro/atesta/internal/web"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/aplicacao/autenticacao"
+	"github.com/gatolegal/atesta/internal/aplicacao/emissao"
+	"github.com/gatolegal/atesta/internal/aplicacao/perfil"
+	"github.com/gatolegal/atesta/internal/conectores/tst"
+	"github.com/gatolegal/atesta/internal/configuracao"
+	awsinfra "github.com/gatolegal/atesta/internal/infra/aws"
+	"github.com/gatolegal/atesta/internal/infra/email"
+	"github.com/gatolegal/atesta/internal/infra/memoria"
+	"github.com/gatolegal/atesta/internal/web"
 )
 
 // Aplicacao expõe o que os executáveis precisam.

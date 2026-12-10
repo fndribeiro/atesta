@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
 )
 
 const (

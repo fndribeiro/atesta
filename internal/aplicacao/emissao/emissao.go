@@ -16,11 +16,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
-	"github.com/fndribeiro/atesta/internal/dominio/certidao"
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
-	"github.com/fndribeiro/atesta/internal/dominio/pedido"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/certidao"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/dominio/pedido"
 )
 
 // LimiteAnexosPorEmail fica abaixo dos 40 MB do SES considerando o base64 (+33%).

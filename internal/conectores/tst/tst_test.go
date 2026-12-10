@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/conectores/tst"
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/conectores/tst"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
 )
 
 // Os fixtures em testdata/ são respostas reais do portal gravadas em

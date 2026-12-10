@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
-	"github.com/fndribeiro/atesta/internal/dominio/pedido"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/dominio/pedido"
 )
 
 var agora = time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)

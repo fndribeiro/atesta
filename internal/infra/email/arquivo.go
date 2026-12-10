@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/aplicacao"
 )
 
 // Arquivo grava cada e-mail como .eml num diretório (desenvolvimento local).

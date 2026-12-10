@@ -1,4 +1,4 @@
-module github.com/fndribeiro/atesta
+module github.com/gatolegal/atesta
 
 go 1.27.5
 

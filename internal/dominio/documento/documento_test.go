@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/fndribeiro/atesta/internal/dominio/documento"
+	"github.com/gatolegal/atesta/internal/dominio/documento"
 )
 
 // Risco de negócio: um documento aceito errado vira certidão do consultado

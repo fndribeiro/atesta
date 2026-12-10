@@ -9,7 +9,7 @@ import (
 
 	"github.com/aws/aws-lambda-go/events"
 
-	"github.com/fndribeiro/atesta/internal/infra/lambdaweb"
+	"github.com/gatolegal/atesta/internal/infra/lambdaweb"
 )
 
 // Risco: perder cookie de sessão, corpo de formulário ou query na tradução

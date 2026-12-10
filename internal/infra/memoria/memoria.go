@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
-	"github.com/fndribeiro/atesta/internal/dominio/pedido"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/pedido"
 )
 
 // Banco reúne todos os repositórios em memória, protegidos por um mutex.

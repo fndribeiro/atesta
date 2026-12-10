@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fndribeiro/atesta/internal/configuracao"
+	"github.com/gatolegal/atesta/internal/configuracao"
 )
 
 func ambiente(vars map[string]string) func(string) string {

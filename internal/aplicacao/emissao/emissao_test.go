@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/emissao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/testes"
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
-	"github.com/fndribeiro/atesta/internal/dominio/documento"
-	"github.com/fndribeiro/atesta/internal/infra/memoria"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/aplicacao/emissao"
+	"github.com/gatolegal/atesta/internal/aplicacao/testes"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/documento"
+	"github.com/gatolegal/atesta/internal/infra/memoria"
 )
 
 const cpf = "529.982.247-25"

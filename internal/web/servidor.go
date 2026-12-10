@@ -14,13 +14,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/autenticacao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/emissao"
-	"github.com/fndribeiro/atesta/internal/aplicacao/perfil"
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
-	"github.com/fndribeiro/atesta/internal/dominio/documento"
-	"github.com/fndribeiro/atesta/internal/dominio/pedido"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/aplicacao/autenticacao"
+	"github.com/gatolegal/atesta/internal/aplicacao/emissao"
+	"github.com/gatolegal/atesta/internal/aplicacao/perfil"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/documento"
+	"github.com/gatolegal/atesta/internal/dominio/pedido"
 )
 
 //go:embed modelos/*.html

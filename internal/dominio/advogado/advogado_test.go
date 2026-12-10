@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/dominio/advogado"
+	"github.com/gatolegal/atesta/internal/dominio/advogado"
 )
 
 // Risco: o e-mail é a identidade e o destino das certidões. Um endereço

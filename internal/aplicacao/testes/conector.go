@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fndribeiro/atesta/internal/aplicacao"
-	"github.com/fndribeiro/atesta/internal/dominio/certidao"
-	"github.com/fndribeiro/atesta/internal/dominio/consultado"
+	"github.com/gatolegal/atesta/internal/aplicacao"
+	"github.com/gatolegal/atesta/internal/dominio/certidao"
+	"github.com/gatolegal/atesta/internal/dominio/consultado"
 )
 
 // ConectorFalso devolve, em ordem, os erros de Erros e depois sucesso.
