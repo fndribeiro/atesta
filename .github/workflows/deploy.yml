@@ -42,6 +42,8 @@ jobs:
           TF_VAR_email_remetente: ${{ vars.EMAIL_REMETENTE }}
           TF_VAR_email_alertas: ${{ vars.EMAIL_ALERTAS }}
           TF_VAR_email_dmarc: ${{ vars.EMAIL_DMARC }}
+          TF_VAR_dominio_app: ${{ vars.DOMINIO_APP }}
+          TF_VAR_dominio_app_ativo: ${{ vars.DOMINIO_APP_ATIVO == 'true' }}
         run: |
           terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
           terraform plan -input=false -out=plano.tfplan

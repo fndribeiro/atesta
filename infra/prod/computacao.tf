@@ -3,7 +3,7 @@
 # mínimo de permissões.
 
 locals {
-  ambiente_comum = {
+  ambiente_comum = merge({
     ATESTA_ADAPTADORES     = "aws"
     ATESTA_TABELA          = aws_dynamodb_table.principal.name
     ATESTA_BUCKET          = aws_s3_bucket.certidoes.bucket
@@ -11,7 +11,13 @@ locals {
     ATESTA_EMAIL_REMETENTE = "Atesta <${var.email_remetente}>"
     ATESTA_SSM_PREFIXO     = local.prefixo_ssm
     ATESTA_NIVEL_LOG       = var.nivel_log
-  }
+    }, var.dominio_app_ativo ? {
+    # Com domínio próprio a URL pública não depende do CloudFront, então vai
+    # direto no ambiente (tem precedência sobre o SSM): a troca recicla as
+    # instâncias e nenhuma fica com a URL antiga lida na partida. Não use
+    # local.url_publica aqui: ela cita a distribuição e criaria um ciclo.
+    ATESTA_URL_BASE = "https://${local.dominio_app}"
+  } : {})
   timeout_trabalhador = 120
   arn_ssm             = "arn:aws:ssm:${var.regiao}:${data.aws_caller_identity.atual.account_id}:parameter${local.prefixo_ssm}"
 }
@@ -190,7 +196,7 @@ resource "random_password" "segredo_origem" {
 resource "aws_ssm_parameter" "url_base" {
   name  = "${local.prefixo_ssm}/url_base"
   type  = "String"
-  value = "https://${aws_cloudfront_distribution.web.domain_name}"
+  value = local.url_publica # ver borda.tf
 }
 
 resource "aws_ssm_parameter" "segredo_origem" {

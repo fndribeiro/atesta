@@ -23,6 +23,14 @@ provider "aws" {
   default_tags { tags = { projeto = "atesta", ambiente = "prod", gerenciado_por = "terraform" } }
 }
 
+# O CloudFront só aceita certificado ACM emitido em us-east-1.
+provider "aws" {
+  alias               = "us_east_1"
+  region              = "us-east-1"
+  allowed_account_ids = [var.conta_aws]
+  default_tags { tags = { projeto = "atesta", ambiente = "prod", gerenciado_por = "terraform" } }
+}
+
 variable "conta_aws" {
   description = "ID da conta AWS do Atesta (12 dígitos). Trava: o Terraform recusa rodar com credenciais de qualquer outra conta."
   type        = string
@@ -67,6 +75,31 @@ variable "email_dmarc" {
   validation {
     condition     = var.email_dmarc == null || var.email_dmarc == "" || can(regex("^[a-z0-9._+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$", var.email_dmarc))
     error_message = "email_dmarc deve ser um endereço simples em minúsculas."
+  }
+}
+
+variable "dominio_app" {
+  description = <<-EOT
+    Domínio próprio da aplicação (ex.: atesta.gatolegal.com.br). Vazio ou nulo: só o domínio do
+    CloudFront. Preenchido, o Terraform pede o certificado ACM e a saída dns_app mostra os registros
+    a publicar já nesta etapa (validação do certificado e domínio → CloudFront); com o certificado
+    emitido, ligue dominio_app_ativo.
+  EOT
+  type        = string
+  default     = null
+  validation {
+    condition     = var.dominio_app == null || var.dominio_app == "" || can(regex("^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$", var.dominio_app))
+    error_message = "dominio_app deve ser um nome de host em minúsculas, sem esquema nem barra (ex.: atesta.gatolegal.com.br)."
+  }
+}
+
+variable "dominio_app_ativo" {
+  description = "Liga o domínio próprio no CloudFront e nos links do e-mail. Só depois que o certificado de dominio_app estiver emitido (senão o apply espera a validação e falha)."
+  type        = bool
+  default     = false
+  validation {
+    condition     = !var.dominio_app_ativo || (var.dominio_app != null && var.dominio_app != "")
+    error_message = "dominio_app_ativo exige dominio_app."
   }
 }
 

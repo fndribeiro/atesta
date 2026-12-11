@@ -157,8 +157,15 @@ resource "aws_iam_role_policy" "deploy" {
       {
         Sid      = "SemRestricaoPorRecurso"
         Effect   = "Allow"
-        Action   = ["lambda:CreateEventSourceMapping", "lambda:GetEventSourceMapping", "lambda:ListEventSourceMappings", "logs:DescribeLogGroups", "logs:PutMetricFilter", "logs:DescribeMetricFilters", "logs:DeleteMetricFilter", "cloudfront:*", "ses:*", "sqs:ListQueues", "cloudwatch:DescribeAlarms", "ssm:DescribeParameters"]
+        Action   = ["lambda:CreateEventSourceMapping", "lambda:GetEventSourceMapping", "lambda:ListEventSourceMappings", "logs:DescribeLogGroups", "logs:PutMetricFilter", "logs:DescribeMetricFilters", "logs:DeleteMetricFilter", "cloudfront:*", "ses:*", "sqs:ListQueues", "cloudwatch:DescribeAlarms", "ssm:DescribeParameters", "acm:RequestCertificate", "acm:ListCertificates"]
         Resource = "*"
+      },
+      {
+        # Certificado do domínio próprio (o CloudFront só aceita us-east-1).
+        Sid      = "CertificadoApp"
+        Effect   = "Allow"
+        Action   = ["acm:DescribeCertificate", "acm:ListTagsForCertificate", "acm:AddTagsToCertificate", "acm:RemoveTagsFromCertificate", "acm:DeleteCertificate"]
+        Resource = "arn:aws:acm:us-east-1:${data.aws_caller_identity.atual.account_id}:certificate/*"
       },
       {
         Sid      = "RolesDasLambdas"

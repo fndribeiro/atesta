@@ -111,6 +111,15 @@ Configuration is environment-only (`ATESTA_*` variables); see the table in the
 6. Register each lawyer (closed sign-up) with your AWS credentials:
    `make cadastrar EMAIL=ana@firm.com.br`. New accounts start with no connector enabled; on first
    access, a guide walks the lawyer through enabling the first one.
+7. Custom domain (optional), in two stages because DNS lives outside AWS:
+   1. Re-apply `infra/bootstrap` (step 1) if it predates the ACM permissions; the deploy does not apply
+      it. Create the `DOMINIO_APP` environment variable (e.g. `atesta.gatolegal.com.br`) and run the
+      deploy; it requests the certificate (ACM, us-east-1). Publish both records from the `dns_app`
+      output (`terraform -chdir=infra/prod output dns_app`): `validacao` and `dominio` (CNAME to
+      CloudFront, which answers 403 until stage 2). Wait until the certificate is `ISSUED`.
+   2. Create `DOMINIO_APP_ATIVO=true` and run the deploy: CloudFront starts serving the domain and email
+      links start using it. Check: request a sign-in link and see that it points to the new domain. The
+      `*.cloudfront.net` address keeps working (with CloudFront's default certificate).
 
 `EMAIL_REMETENTE` is a plain address, e.g. `nao-responda@atesta.gatolegal.com.br`; the domain after the `@`
 becomes the SES identity (2048-bit DKIM, aligned SPF and DMARC). New accounts start in the SES sandbox

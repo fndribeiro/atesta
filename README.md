@@ -134,6 +134,15 @@ make verificar          # tudo que roda antes de cada push
 6. Cadastre cada advogado (cadastro fechado), com suas credenciais AWS:
    `make cadastrar EMAIL=ana@escritorio.com.br`. A conta nasce sem conectores ativos; no primeiro acesso,
    um guia explica cada passo e ativa o primeiro conector.
+7. Domínio próprio (opcional), em duas etapas porque o DNS fica fora da AWS:
+   1. Reaplique o `infra/bootstrap` (passo 1) se ele for anterior às permissões do ACM; o deploy não o
+      aplica. Crie a variável `DOMINIO_APP` no environment (ex.: `atesta.gatolegal.com.br`) e rode o
+      deploy; ele pede o certificado (ACM, us-east-1). Publique no DNS os dois registros da saída
+      `dns_app` (`terraform -chdir=infra/prod output dns_app`): `validacao` e `dominio` (CNAME para o
+      CloudFront, que responde 403 até a etapa 2). Espere o certificado ficar `ISSUED`.
+   2. Crie `DOMINIO_APP_ATIVO=true` e rode o deploy: o CloudFront passa a atender o domínio e os links do
+      e-mail passam a usá-lo. Confira: peça um link de acesso e veja se ele aponta para o domínio novo.
+      O endereço `*.cloudfront.net` continua respondendo (com o certificado padrão do CloudFront).
 
 `EMAIL_REMETENTE` é um endereço simples, ex.: `nao-responda@atesta.gatolegal.com.br`; o domínio depois do
 `@` vira a identidade do SES (DKIM 2048 bits, SPF e DMARC alinhados). Conta nova fica no sandbox do SES
