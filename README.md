@@ -114,16 +114,20 @@ make verificar          # tudo que roda antes de cada push
    (cria o bucket do state e a role OIDC do GitHub). A variável `conta_aws` é uma trava: o Terraform
    recusa rodar se as credenciais forem de outra conta.
 2. No GitHub, crie o environment `prod` com aprovação obrigatória e as variáveis `AWS_CONTA`, `AWS_ROLE_DEPLOY`,
-   `TF_STATE_BUCKET`, `EMAIL_REMETENTE` e `EMAIL_ALERTAS`.
+   `TF_STATE_BUCKET`, `EMAIL_REMETENTE`, `EMAIL_ALERTAS` e, opcional, `EMAIL_DMARC`.
 3. A cada merge na `main` com CI verde, o workflow `deploy` faz `terraform plan` e, depois da
    aprovação, `apply`.
-4. Confirme os e-mails de verificação do SES (remetente) e da assinatura de alertas (SNS).
+4. Cadastre no DNS do domínio do remetente os registros da saída `dns_email`
+   (`terraform -chdir=infra/prod output dns_email`): 3 CNAMEs de DKIM, MX e SPF do MAIL FROM
+   (`envio.<domínio>`) e DMARC (começa em `p=none`; os relatórios vão para a variável opcional `EMAIL_DMARC`, padrão `EMAIL_ALERTAS`, que deve
+   estar no domínio do remetente ou num domínio que publique a autorização `_report._dmarc`; o plan avisa se não estiver). Confira os primeiros relatórios e, limpos, suba para `p=quarantine`. O SES verifica o domínio sozinho. Confirme também a assinatura de alertas (SNS).
 5. Cadastre cada advogado (cadastro fechado), com suas credenciais AWS:
    `make cadastrar EMAIL=ana@escritorio.com.br`. A conta nasce sem conectores ativos; no primeiro acesso,
    um guia explica cada passo e ativa o primeiro conector.
 
-Sem domínio próprio, o SES fica em sandbox e só entrega para endereços verificados. Para clientes reais:
-domínio com DKIM/SPF/DMARC e pedido de saída do sandbox.
+`EMAIL_REMETENTE` é um endereço simples, ex.: `nao-responda@atesta.gatolegal.com.br`; o domínio depois do
+`@` vira a identidade do SES (DKIM 2048 bits, SPF e DMARC alinhados). Conta nova fica no sandbox do SES
+(só entrega para endereços verificados): peça a saída do sandbox no console antes de atender clientes.
 
 ## Custos estimados
 

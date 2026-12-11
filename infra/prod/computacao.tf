@@ -58,7 +58,7 @@ data "aws_iam_policy_document" "web" {
   statement {
     sid       = "Email"
     actions   = ["ses:SendEmail", "ses:SendRawEmail"]
-    resources = ["*"]
+    resources = local.ses_identidades_envio # ver email.tf
     condition {
       test     = "StringEquals"
       variable = "ses:FromAddress"
@@ -134,7 +134,7 @@ data "aws_iam_policy_document" "trabalhador" {
   statement {
     sid       = "Email"
     actions   = ["ses:SendEmail", "ses:SendRawEmail"]
-    resources = ["*"]
+    resources = local.ses_identidades_envio # ver email.tf
     condition {
       test     = "StringEquals"
       variable = "ses:FromAddress"

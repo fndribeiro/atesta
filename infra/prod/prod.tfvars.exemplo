@@ -1,4 +1,4 @@
 # Copie para prod.tfvars (ignorado no git) e ajuste.
 conta_aws       = "123456789012"
-email_remetente = "voce@exemplo.com.br"
+email_remetente = "nao-responda@atesta.exemplo.com.br" # o domínio vira a identidade do SES
 email_alertas   = "voce@exemplo.com.br"

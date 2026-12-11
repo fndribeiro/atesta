@@ -38,13 +38,36 @@ variable "regiao" {
 }
 
 variable "email_remetente" {
-  description = "Endereço que envia links e certidões. Sem domínio próprio, use um e-mail seu (o SES manda um link de verificação)."
+  description = "Endereço que envia links e certidões (ex.: nao-responda@atesta.gatolegal.com.br). O domínio depois do @ vira a identidade do SES, com DKIM."
   type        = string
+  validation {
+    condition     = can(regex("^[a-z0-9._+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$", var.email_remetente))
+    error_message = "email_remetente deve ser um endereço simples em minúsculas (sem nome de exibição), ex.: nao-responda@atesta.gatolegal.com.br."
+  }
 }
 
 variable "email_alertas" {
   description = "Quem recebe os alarmes (confirmação por e-mail na primeira vez)."
   type        = string
+  validation {
+    condition     = can(regex("^[a-z0-9._+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$", var.email_alertas))
+    error_message = "email_alertas deve ser um endereço simples em minúsculas."
+  }
+}
+
+variable "email_dmarc" {
+  description = <<-EOT
+    Caixa que recebe os relatórios DMARC (rua), publicada no DNS. Vazio ou nulo: email_alertas.
+    Use um alias dedicado (ex.: dmarc@gatolegal.com.br) para não misturar com os alarmes.
+    Se o domínio dela não for o mesmo domínio organizacional do remetente, esse domínio precisa
+    publicar <dominio-remetente>._report._dmarc.<dominio-dela> TXT "v=DMARC1" (RFC 7489, 7.1).
+  EOT
+  type        = string
+  default     = null
+  validation {
+    condition     = var.email_dmarc == null || var.email_dmarc == "" || can(regex("^[a-z0-9._+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$", var.email_dmarc))
+    error_message = "email_dmarc deve ser um endereço simples em minúsculas."
+  }
 }
 
 variable "artefatos" {
