@@ -244,6 +244,26 @@ func TestCabecalhosDeSeguranca(t *testing.T) {
 	}
 }
 
+// Risco: a assinatura "powered by Gato Legal" sumir ou quebrar nas telas da
+// plataforma (texto fora do rodapé, imagem fora do embed ou barrada pela CSP).
+func TestAssinaturaGatoLegal_VisivelEServida(t *testing.T) {
+	a := novoAmbiente(t, "")
+	c := a.cliente(t)
+	resp, corpo := c.get(t, "/entrar")
+	for _, trecho := range []string{"powered by", `src="/estaticos/gatolegal.png"`, `alt="Gato Legal"`} {
+		if !strings.Contains(corpo, trecho) {
+			t.Errorf("rodapé sem %s", trecho)
+		}
+	}
+	if csp := resp.Header.Get("Content-Security-Policy"); !strings.Contains(csp, "img-src 'self'") {
+		t.Errorf("CSP não libera imagens próprias: %q", csp)
+	}
+	resp, _ = c.get(t, "/estaticos/gatolegal.png")
+	if resp.StatusCode != http.StatusOK || resp.Header.Get("Content-Type") != "image/png" {
+		t.Fatalf("logo: status %d, tipo %q", resp.StatusCode, resp.Header.Get("Content-Type"))
+	}
+}
+
 // Risco: acesso direto à Function URL, pulando o CloudFront (e o WAF futuro).
 func TestOrigemVerificada(t *testing.T) {
 	a := novoAmbiente(t, "segredo-do-cloudfront")
