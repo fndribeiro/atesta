@@ -39,7 +39,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
       - name: Build (o Terraform lê os zips)
         run: make build
       - name: Formatação e validação
