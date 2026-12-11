@@ -101,13 +101,18 @@ Configuration is environment-only (`ATESTA_*` variables); see the table in the
    sender domain's DNS: 3 DKIM CNAMEs, the MAIL FROM (`envio.<domain>`) MX and SPF, and DMARC (starts at `p=none`; reports go to the optional `EMAIL_DMARC` variable, default `EMAIL_ALERTAS`, which must be
    in the sender's domain or in a domain that publishes the `_report._dmarc` authorization; the plan warns otherwise). Check the first reports and, once clean, raise it to `p=quarantine`. SES verifies
    the domain on its own. Also confirm the SNS alert subscription.
-5. Register each lawyer (closed sign-up) with your AWS credentials:
+5. Request SES production access in the console and wait for approval before using the system; check with
+   `AWS_PROFILE=atesta aws sesv2 get-account --region sa-east-1 --query ProductionAccessEnabled` (must be
+   `true`; the region is the `regiao` variable, default `sa-east-1`). Until then no email goes out:
+   the Lambdas' send permission covers only the domain identity, and in the sandbox SES answers
+   `AccessDenied` (see `infra/prod/email.tf`).
+6. Register each lawyer (closed sign-up) with your AWS credentials:
    `make cadastrar EMAIL=ana@firm.com.br`. New accounts start with no connector enabled; on first
    access, a guide walks the lawyer through enabling the first one.
 
 `EMAIL_REMETENTE` is a plain address, e.g. `nao-responda@atesta.gatolegal.com.br`; the domain after the `@`
 becomes the SES identity (2048-bit DKIM, aligned SPF and DMARC). New accounts start in the SES sandbox
-(delivers only to verified addresses): request production access in the console before serving customers.
+(delivers only to verified addresses); hence step 5.
 
 ## Estimated cost
 

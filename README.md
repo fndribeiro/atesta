@@ -124,13 +124,18 @@ make verificar          # tudo que roda antes de cada push
    (`terraform -chdir=infra/prod output dns_email`): 3 CNAMEs de DKIM, MX e SPF do MAIL FROM
    (`envio.<domínio>`) e DMARC (começa em `p=none`; os relatórios vão para a variável opcional `EMAIL_DMARC`, padrão `EMAIL_ALERTAS`, que deve
    estar no domínio do remetente ou num domínio que publique a autorização `_report._dmarc`; o plan avisa se não estiver). Confira os primeiros relatórios e, limpos, suba para `p=quarantine`. O SES verifica o domínio sozinho. Confirme também a assinatura de alertas (SNS).
-5. Cadastre cada advogado (cadastro fechado), com suas credenciais AWS:
+5. Peça a saída do sandbox do SES no console e aguarde a aprovação antes de usar o sistema; confira com
+   `AWS_PROFILE=atesta aws sesv2 get-account --region sa-east-1 --query ProductionAccessEnabled` (tem de
+   ser `true`; a região é a da variável `regiao`, padrão `sa-east-1`). Até lá nenhum e-mail sai:
+   a permissão de envio das Lambdas cobre só a identidade do domínio, e no sandbox o SES responde
+   `AccessDenied` (ver `infra/prod/email.tf`).
+6. Cadastre cada advogado (cadastro fechado), com suas credenciais AWS:
    `make cadastrar EMAIL=ana@escritorio.com.br`. A conta nasce sem conectores ativos; no primeiro acesso,
    um guia explica cada passo e ativa o primeiro conector.
 
 `EMAIL_REMETENTE` é um endereço simples, ex.: `nao-responda@atesta.gatolegal.com.br`; o domínio depois do
 `@` vira a identidade do SES (DKIM 2048 bits, SPF e DMARC alinhados). Conta nova fica no sandbox do SES
-(só entrega para endereços verificados): peça a saída do sandbox no console antes de atender clientes.
+(só entrega para endereços verificados); por isso o passo 5.
 
 ## Custos estimados
 

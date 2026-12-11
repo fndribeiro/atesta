@@ -9,11 +9,13 @@
 locals {
   dominio_email    = split("@", var.email_remetente)[1]
   dominio_mailfrom = "envio.${local.dominio_email}"
-  # Recurso das permissões de envio das Lambdas. No sandbox o SES também
-  # autoriza contra a identidade do destinatário verificado, por isso todas as
-  # identidades da conta/região; o remetente fica travado por ses:FromAddress.
-  # Depois de sair do sandbox, trocar por [aws_sesv2_email_identity.dominio.arn].
-  ses_identidades_envio = ["arn:aws:ses:${var.regiao}:${data.aws_caller_identity.atual.account_id}:identity/*"]
+  # Recurso das permissões de envio das Lambdas: só a identidade do domínio.
+  # Requisito para enviar: conta SES fora do sandbox (README, passo 5). No
+  # sandbox o SES também autoriza contra a identidade do destinatário
+  # verificado, e todo envio falha com AccessDenied (o erro não cita o
+  # sandbox); para voltar a enviar no sandbox, reverter para "...:identity/*".
+  # Se um dia o envio usar configuration set, o ARN dele também entra aqui.
+  ses_identidades_envio = [aws_sesv2_email_identity.dominio.arn]
   email_dmarc           = coalesce(var.email_dmarc, var.email_alertas)
   dominio_dmarc         = split("@", local.email_dmarc)[1]
 }
