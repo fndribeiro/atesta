@@ -12,6 +12,7 @@ permissions:
 jobs:
   go:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
@@ -32,6 +33,7 @@ jobs:
 
   infra:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
@@ -46,7 +48,7 @@ jobs:
           terraform -chdir=infra/bootstrap init -backend=false -input=false && terraform -chdir=infra/bootstrap validate
           terraform -chdir=infra/prod init -backend=false -input=false && terraform -chdir=infra/prod validate
       - name: Configuração insegura na IaC (trivy)
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0 (fixado por SHA)
         with:
           scan-type: config
           scan-ref: infra
@@ -55,6 +57,7 @@ jobs:
 
   segredos:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:

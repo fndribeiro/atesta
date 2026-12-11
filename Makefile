@@ -9,6 +9,9 @@ BUILD       := CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags
 
 EMAIL_DEV ?= dev@atesta.local
 
+# "make" sem alvo só testa: nunca sobe servidor (ferramentas como o autobuild do CodeQL rodam "make").
+.DEFAULT_GOAL := testar
+
 .PHONY: dev cadastrar testar testar-integracao verificar formato vet vulnerabilidades gosec iac segredos build infra-plan infra-apply
 
 dev: ## roda local em memória (conta: EMAIL_DEV); e-mails viram .eml em tmp/emails

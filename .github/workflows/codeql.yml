@@ -14,9 +14,15 @@ permissions:
 jobs:
   analisar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       matrix:
-        linguagem: [go, javascript-typescript]
+        include:
+          # Build manual: o autobuild rodaria "make", cujo alvo padrão sobe o servidor e nunca termina.
+          - linguagem: go
+            build: manual
+          - linguagem: javascript-typescript
+            build: none
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
@@ -26,4 +32,8 @@ jobs:
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.linguagem }}
+          build-mode: ${{ matrix.build }}
+      - name: Build Go
+        if: matrix.linguagem == 'go'
+        run: go build ./...
       - uses: github/codeql-action/analyze@v4
