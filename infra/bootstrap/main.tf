@@ -157,7 +157,7 @@ resource "aws_iam_role_policy" "deploy" {
       {
         Sid      = "SemRestricaoPorRecurso"
         Effect   = "Allow"
-        Action   = ["lambda:CreateEventSourceMapping", "lambda:GetEventSourceMapping", "lambda:ListEventSourceMappings", "logs:DescribeLogGroups", "logs:PutMetricFilter", "logs:DescribeMetricFilters", "logs:DeleteMetricFilter", "cloudfront:*", "ses:*", "sqs:ListQueues", "cloudwatch:DescribeAlarms"]
+        Action   = ["lambda:CreateEventSourceMapping", "lambda:GetEventSourceMapping", "lambda:ListEventSourceMappings", "logs:DescribeLogGroups", "logs:PutMetricFilter", "logs:DescribeMetricFilters", "logs:DeleteMetricFilter", "cloudfront:*", "ses:*", "sqs:ListQueues", "cloudwatch:DescribeAlarms", "ssm:DescribeParameters"]
         Resource = "*"
       },
       {
