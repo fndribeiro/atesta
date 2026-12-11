@@ -34,7 +34,7 @@ jobs:
         with:
           go-version-file: go.mod
       - uses: hashicorp/setup-terraform@v3
-      - uses: aws-actions/configure-aws-credentials@v5
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_ROLE_DEPLOY }}
           aws-region: sa-east-1
