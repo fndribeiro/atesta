@@ -1,4 +1,6 @@
 # Verificações de cada push e pull request (grátis em repositório público).
+# Num push na main com tudo verde, chama o deploy (deploy.yml) só se o push
+# mudou algo que vai para produção; docs, testes e CI não pedem aprovação.
 name: ci
 
 on:
@@ -65,3 +67,46 @@ jobs:
       - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Diz se o push na main mudou algo que vai para produção: código da
+  # aplicação, dependências, build, Terraform de produção ou o workflow de
+  # deploy. Testes, testdata, docs, CI e bootstrap ficam de fora.
+  mudancas:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      implantar: ${{ steps.diff.outputs.implantar }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        shell: bash
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # Push sem "antes" conhecido (branch nova, force push): na dúvida, implanta.
+          if [ -z "$ANTES" ] || ! git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            echo "sem commit anterior no histórico: implantar"
+            echo "implantar=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          relevantes=$(git diff --name-only "$ANTES" "$GITHUB_SHA" \
+            | grep -E '^(cmd/|internal/|infra/prod/|go\.mod$|go\.sum$|Makefile$|\.github/workflows/deploy\.yml$)' \
+            | grep -Ev '(_test\.go$|/testdata/|\.md$)' || true)
+          if [ -n "$relevantes" ]; then
+            printf 'vai para produção:\n%s\n' "$relevantes"
+            echo "implantar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "nada de produção mudou: deploy pulado"
+            echo "implantar=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: [go, infra, segredos, mudancas]
+    if: needs.mudancas.outputs.implantar == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

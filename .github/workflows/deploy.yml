@@ -1,35 +1,30 @@
-# Deploy em produção. Roda depois do CI verde na main e espera aprovação
-# manual no environment "prod" (Settings → Environments). Credenciais via
-# OIDC: nenhuma chave da AWS fica guardada no GitHub.
+# Deploy em produção. Chamado pelo CI (ci.yml) num push na main com tudo
+# verde e mudança que vai para produção; à mão, por workflow_dispatch. Espera
+# aprovação manual no environment "prod" (Settings → Environments).
+# Credenciais via OIDC: nenhuma chave da AWS fica guardada no GitHub.
 name: deploy
 
 on:
-  workflow_run:
-    workflows: [ci]
-    types: [completed]
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write
 
-concurrency:
-  group: deploy-prod
-  cancel-in-progress: false
-
 jobs:
   prod:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment: prod
+    # Um deploy por vez, sem cancelar o que está na fila.
+    concurrency:
+      group: deploy-prod
+      cancel-in-progress: false
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod

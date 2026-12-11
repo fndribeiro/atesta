@@ -118,8 +118,10 @@ make verificar          # tudo que roda antes de cada push
    `gh api repos/<dono>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix`.
 2. No GitHub, crie o environment `prod` com aprovação obrigatória e as variáveis `AWS_CONTA`, `AWS_ROLE_DEPLOY`,
    `TF_STATE_BUCKET`, `EMAIL_REMETENTE`, `EMAIL_ALERTAS` e, opcional, `EMAIL_DMARC`.
-3. A cada merge na `main` com CI verde, o workflow `deploy` faz `terraform plan` e, depois da
-   aprovação, `apply`.
+3. A cada push na `main` com CI verde que mude algo que vai para produção (`cmd/`, `internal/` sem
+   testes, `go.mod`/`go.sum`, `Makefile`, `infra/prod/` ou `deploy.yml`), o CI chama o workflow `deploy`:
+   depois da aprovação, `terraform plan` e `apply`. Docs, testes, CI e bootstrap não pedem aprovação;
+   para forçar um deploy, rode o `deploy` à mão (Actions → deploy → Run workflow).
 4. Cadastre no DNS do domínio do remetente os registros da saída `dns_email`
    (`terraform -chdir=infra/prod output dns_email`): 3 CNAMEs de DKIM, MX e SPF do MAIL FROM
    (`envio.<domínio>`) e DMARC (começa em `p=none`; os relatórios vão para a variável opcional `EMAIL_DMARC`, padrão `EMAIL_ALERTAS`, que deve

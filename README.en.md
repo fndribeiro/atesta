@@ -95,8 +95,10 @@ Configuration is environment-only (`ATESTA_*` variables); see the table in the
    `gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix`.
 2. In GitHub, create the `prod` environment with required reviewers and the variables
    `AWS_CONTA`, `AWS_ROLE_DEPLOY`, `TF_STATE_BUCKET`, `EMAIL_REMETENTE`, `EMAIL_ALERTAS` and, optionally, `EMAIL_DMARC`.
-3. Every merge to `main` with green CI runs the `deploy` workflow: `terraform plan`, then `apply`
-   after approval.
+3. Every push to `main` with green CI that changes something shipped to production (`cmd/`,
+   non-test `internal/`, `go.mod`/`go.sum`, `Makefile`, `infra/prod/` or `deploy.yml`) makes CI call
+   the `deploy` workflow: after approval, `terraform plan` and `apply`. Docs, tests, CI and bootstrap
+   don't ask for approval; to force a deploy, run `deploy` by hand (Actions → deploy → Run workflow).
 4. Add the records from the `dns_email` output (`terraform -chdir=infra/prod output dns_email`) to the
    sender domain's DNS: 3 DKIM CNAMEs, the MAIL FROM (`envio.<domain>`) MX and SPF, and DMARC (starts at `p=none`; reports go to the optional `EMAIL_DMARC` variable, default `EMAIL_ALERTAS`, which must be
    in the sender's domain or in a domain that publishes the `_report._dmarc` authorization; the plan warns otherwise). Check the first reports and, once clean, raise it to `p=quarantine`. SES verifies
