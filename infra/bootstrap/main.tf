@@ -30,10 +30,15 @@ variable "regiao" {
   default = "sa-east-1"
 }
 
-variable "repositorio" {
-  description = "Repositório GitHub autorizado a fazer deploy (dono/nome)."
+variable "sub_oidc_repositorio" {
+  description = <<-EOT
+    Prefixo do "sub" do token OIDC do repositório autorizado a fazer deploy. O repositório usa o
+    subject imutável do GitHub (dono@id/repo@id), que não é herdado por outro repositório com o
+    mesmo nome depois de renomear ou transferir. Confira com:
+    gh api repos/<dono>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+  EOT
   type        = string
-  default     = "gatolegal/atesta"
+  default     = "repo:gatolegal@367561438/atesta@1491429754"
 }
 
 data "aws_caller_identity" "atual" {}
@@ -103,7 +108,7 @@ resource "aws_iam_role" "deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.repositorio}:environment:prod"
+          "token.actions.githubusercontent.com:sub" = "${var.sub_oidc_repositorio}:environment:prod"
         }
       }
     }]

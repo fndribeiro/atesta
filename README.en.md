@@ -89,7 +89,10 @@ Configuration is environment-only (`ATESTA_*` variables); see the table in the
 
 1. **Once**, with the Atesta account profile: `AWS_PROFILE=atesta terraform -chdir=infra/bootstrap init && AWS_PROFILE=atesta terraform -chdir=infra/bootstrap apply -var conta_aws=<account id>`
    (creates the state bucket and the GitHub OIDC role). The `conta_aws` variable is a guard: Terraform
-   refuses to run if the credentials belong to another account.
+   refuses to run if the credentials belong to another account. The GitHub role only accepts the
+   repository's immutable OIDC `sub` (with the owner and repo IDs, variable `sub_oidc_repositorio`): if the
+   repository is transferred or recreated, check the value with
+   `gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix`.
 2. In GitHub, create the `prod` environment with required reviewers and the variables
    `AWS_CONTA`, `AWS_ROLE_DEPLOY`, `TF_STATE_BUCKET`, `EMAIL_REMETENTE`, `EMAIL_ALERTAS` and, optionally, `EMAIL_DMARC`.
 3. Every merge to `main` with green CI runs the `deploy` workflow: `terraform plan`, then `apply`

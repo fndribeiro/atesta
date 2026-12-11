@@ -112,7 +112,10 @@ make verificar          # tudo que roda antes de cada push
 
 1. **Uma vez**, com o profile da conta do Atesta: `AWS_PROFILE=atesta terraform -chdir=infra/bootstrap init && AWS_PROFILE=atesta terraform -chdir=infra/bootstrap apply -var conta_aws=<id da conta>`
    (cria o bucket do state e a role OIDC do GitHub). A variável `conta_aws` é uma trava: o Terraform
-   recusa rodar se as credenciais forem de outra conta.
+   recusa rodar se as credenciais forem de outra conta. A role do GitHub só aceita o `sub` OIDC imutável
+   do repositório (com os IDs do dono e do repo, variável `sub_oidc_repositorio`): se o repositório for
+   transferido ou recriado, confira o valor com
+   `gh api repos/<dono>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix`.
 2. No GitHub, crie o environment `prod` com aprovação obrigatória e as variáveis `AWS_CONTA`, `AWS_ROLE_DEPLOY`,
    `TF_STATE_BUCKET`, `EMAIL_REMETENTE`, `EMAIL_ALERTAS` e, opcional, `EMAIL_DMARC`.
 3. A cada merge na `main` com CI verde, o workflow `deploy` faz `terraform plan` e, depois da
